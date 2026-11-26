@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>語意實驗室 | 向量怎麼靠近？</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="語意實驗室首頁">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>語意實驗室</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">WORDS HAVE DIRECTIONS</p>
+        <h1 id="page-title">意思靠近，<span>方向也靠近？</span></h1>
+        <p class="intro-copy">試著移動向量，看看兩個詞在語意空間裡，如何越走越近。</p>
+      </section>
+
+      <nav class="chapter-nav" aria-label="課程章節">
+        <a href="#vector-basics"><span>01</span>認識向量</a>
+        <a href="#dimension-lesson"><span>02</span>多維度是什麼</a>
+        <a href="#cluster-map"><span>03</span>詞語群聚</a>
+        <a href="#angle-lesson"><span>04</span>比較方向</a>
+        <a href="#semantic-lesson"><span>05</span>語意怎麼學</a>
+        <a class="chapter-jump" href="#lab">前往互動實驗 <span aria-hidden="true">↘</span></a>
+      </nav>
+
+      <section id="vector-basics" class="lesson-section vector-lesson" aria-labelledby="vector-title">
+        <div class="lesson-copy">
+          <p class="lesson-overline"><span>01</span> 從箭頭開始</p>
+          <h2 id="vector-title">向量，是一支有方向的箭頭。</h2>
+          <p>它同時記錄「往哪裡走」和「走多遠」。圖上的箭頭從原點出發，往右 3 格、再往上 2 格。</p>
+          <div class="coordinate-note">
+            <strong>(3, 2)</strong>
+            <span>向右 3 格<br />向上 2 格</span>
+          </div>
+          <p class="lesson-aside">箭頭長短可以不同，但只要方向相同，它們的方向就相似。座標只是表示方式，不是語意標籤。</p>
+        </div>
+        <div class="vector-lesson-visual">
+          <svg viewBox="0 0 420 250" role="img" aria-labelledby="vectorIllustrationTitle vectorIllustrationDescription">
+            <title id="vectorIllustrationTitle">從原點出發的向量示意圖</title>
+            <desc id="vectorIllustrationDescription">一支箭頭從原點向右三格、向上兩格，終點標記為三、二。</desc>
+            <defs>
+              <marker id="lesson-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#e46c4c" />
+              </marker>
+            </defs>
+            <g class="lesson-grid" aria-hidden="true">
+              <path d="M55 35V205 M105 35V205 M155 35V205 M205 35V205 M255 35V205 M305 35V205 M355 35V205 M55 55H355 M55 105H355 M55 155H355 M55 205H355" />
+              <path class="lesson-axis" d="M55 155H372 M205 218V35" />
+              <path class="lesson-tick" d="M355 150V160 M200 55H210" />
+            </g>
+            <line x1="205" y1="155" x2="355" y2="55" class="lesson-vector-line" marker-end="url(#lesson-arrow)" />
+            <circle cx="355" cy="55" r="7" class="lesson-vector-point" />
+            <circle cx="205" cy="155" r="4" class="lesson-origin-point" />
+            <text x="367" y="51" class="lesson-vector-label">(3, 2)</text>
+            <text x="207" y="178" class="lesson-origin-label">起點</text>
+            <text x="370" y="172" class="lesson-axis-label">往右</text>
+            <text x="214" y="33" class="lesson-axis-label">往上</text>
+          </svg>
+          <p>從同一個起點看方向，接下來就能比較兩支向量有多像。</p>
+        </div>
+      </section>
+
+      <section id="dimension-lesson" class="dimension-lesson" aria-labelledby="dimension-title">
+        <div class="dimension-intro">
+          <p class="lesson-overline"><span>02</span> 把座標加上去</p>
+          <h2 id="dimension-title">多維度，就是用更多數字描述一個位置。</h2>
+          <p>「維度」可以先想成座標的個數。每多一個維度，就多一個數字；不一定多一個我們看得懂的語意標籤。</p>
+        </div>
+        <div class="dimension-selector" role="group" aria-label="選擇要查看的維度數量">
+          <button type="button" class="dimension-button is-active" data-dimension="1" aria-pressed="true">1 維</button>
+          <button type="button" class="dimension-button" data-dimension="2" aria-pressed="false">2 維</button>
+          <button type="button" class="dimension-button" data-dimension="3" aria-pressed="false">3 維</button>
+          <button type="button" class="dimension-button" data-dimension="many" aria-pressed="false">很多維</button>
+        </div>
+        <div class="dimension-stage" aria-live="polite">
+          <div class="dimension-view" data-view="1">
+            <svg class="dimension-graphic" viewBox="0 0 360 150" role="img" aria-label="一維數線上的位置二">
+              <line x1="35" y1="87" x2="325" y2="87" class="dimension-axis" />
+              <g class="dimension-ticks"><path d="M65 80V94 M115 80V94 M165 80V94 M215 80V94 M265 80V94 M315 80V94" /></g>
+              <circle cx="215" cy="87" r="9" class="dimension-point" />
+              <text x="215" y="53" text-anchor="middle" class="dimension-coordinate">2</text>
+              <text x="35" y="119" class="dimension-axis-name">數線：只需要一個數字</text>
+            </svg>
+            <div class="dimension-explainer"><span class="dimension-count">1 個座標</span><strong>一維：數線上的位置</strong><p>只要一個數字，就能說明點在線上的位置，例如 2。</p></div>
+          </div>
+          <div class="dimension-view" data-view="2" hidden>
+            <svg class="dimension-graphic" viewBox="0 0 360 150" role="img" aria-label="二維平面上的位置二、一">
+              <path class="dimension-grid" d="M65 25V120 M105 25V120 M145 25V120 M185 25V120 M225 25V120 M265 25V120 M305 25V120 M65 30H305 M65 60H305 M65 90H305 M65 120H305" />
+              <path d="M65 90H325 M185 130V20" class="dimension-axis" />
+              <path d="M265 85V95 M180 60H190" class="dimension-tick" />
+              <circle cx="265" cy="60" r="8" class="dimension-point" />
+              <text x="276" y="55" class="dimension-coordinate">(2, 1)</text>
+              <text x="275" y="109" class="dimension-axis-name">x</text>
+              <text x="195" y="32" class="dimension-axis-name">y</text>
+            </svg>
+            <div class="dimension-explainer"><span class="dimension-count">2 個座標</span><strong>二維：平面上的位置</strong><p>水平和垂直各一個數字，例如 (2, 1)。我們目前的向量圖就是二維。</p></div>
+          </div>
+          <div class="dimension-view" data-view="3" hidden>
+            <svg class="dimension-graphic" viewBox="0 0 360 150" role="img" aria-label="三維空間座標軸與位置示意">
+              <path d="M150 112H300 M150 112L76 69 M150 112V26" class="dimension-axis" />
+              <path d="M247 112L173 69 M173 69V26 M247 112V26 M173 26L247 26 M173 69L247 112 M247 26L300 69" class="dimension-cube" />
+              <circle cx="247" cy="69" r="8" class="dimension-point" />
+              <text x="261" y="66" class="dimension-coordinate">(2, 1, 3)</text>
+              <text x="306" y="116" class="dimension-axis-name">x</text>
+              <text x="65" y="67" class="dimension-axis-name">y</text>
+              <text x="157" y="24" class="dimension-axis-name">z</text>
+            </svg>
+            <div class="dimension-explainer"><span class="dimension-count">3 個座標</span><strong>三維：空間中的位置</strong><p>再加一個方向，就能用 (x, y, z) 描述立體空間中的位置。</p></div>
+          </div>
+          <div class="dimension-view" data-view="many" hidden>
+            <div class="many-dimension-visual" role="img" aria-label="一個由許多數字組成的向量示意">
+              <span class="vector-bracket">[</span>
+              <span class="vector-value">0.2</span><span class="vector-value">−0.7</span><span class="vector-value">1.1</span><span class="vector-value">0.4</span>
+              <span class="vector-ellipsis">···</span><span class="vector-value">−0.3</span><span class="vector-subscript">第 n 個數</span>
+              <span class="vector-bracket">]</span>
+            </div>
+            <div class="dimension-explainer"><span class="dimension-count">很多個座標</span><strong>高維：長長一串數字</strong><p>模型用很多座標一起表示文字。整串數字共同形成位置，通常沒辦法直接畫成平面或立體圖。</p></div>
+          </div>
+        </div>
+        <p class="dimension-footnote">每個座標是模型學出來的數值，不保證能單獨翻譯成「可愛」「動物」等人類概念；不同模型使用的維度數也不同。</p>
+      </section>
+
+      <section id="lab" class="lab" aria-label="向量互動實驗">
+        <aside class="controls">
+          <div class="section-label"><span class="step-number">01</span> 選一組詞</div>
+          <p class="control-hint">看看不同的詞，方向會怎麼變。</p>
+          <div class="sample-list" role="group" aria-label="選擇詞語組合">
+            <button class="sample-button is-active" type="button" data-sample="pets" aria-pressed="true">
+              <span class="sample-words"><span>貓</span><span class="sample-amp">與</span><span>狗</span></span>
+              <span class="sample-caption">相近的例子</span>
+              <span class="sample-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="sample-button" type="button" data-sample="catcar" aria-pressed="false">
+              <span class="sample-words"><span>貓</span><span class="sample-amp">與</span><span>汽車</span></span>
+              <span class="sample-caption">差異較大的例子</span>
+              <span class="sample-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="sample-button" type="button" data-sample="drinks" aria-pressed="false">
+              <span class="sample-words"><span>咖啡</span><span class="sample-amp">與</span><span>茶</span></span>
+              <span class="sample-caption">換一組試試</span>
+              <span class="sample-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="drag-tip">
+            <span class="drag-icon" aria-hidden="true">✣</span>
+            <p>抓住圖上的圓點<br /><strong>拖一拖，改變方向</strong></p>
+          </div>
+          <button class="reset-button" id="resetButton" type="button">
+            <span aria-hidden="true">↺</span> 重設這組向量
+          </button>
+        </aside>
+
+        <section class="visualization" aria-label="向量空間圖">
+          <div class="viz-header">
+            <div>
+              <div class="section-label"><span class="step-number">02</span> 觀察方向</div>
+              <p class="viz-subtitle">每支箭頭代表一個詞的向量</p>
+            </div>
+            <span class="demo-tag"><span></span>教學示意</span>
+          </div>
+
+          <div class="plot-wrap">
+            <svg id="vectorPlot" class="vector-plot" viewBox="0 0 640 420" role="img" aria-labelledby="plotTitle plotDescription">
+              <title id="plotTitle">兩個詞的向量方向圖</title>
+              <desc id="plotDescription">兩支彩色箭頭從原點出發。可用滑鼠拖曳圓點，或用鍵盤方向鍵調整。</desc>
+              <defs>
+                <marker id="arrow-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#e46c4c" />
+                </marker>
+                <marker id="arrow-b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#16877c" />
+                </marker>
+              </defs>
+              <g id="gridLayer" aria-hidden="true"></g>
+              <g id="axisLayer" aria-hidden="true"></g>
+              <path id="angleArc" class="angle-arc" aria-hidden="true"></path>
+              <line id="vectorA" class="vector-line vector-a" marker-end="url(#arrow-a)" />
+              <line id="vectorB" class="vector-line vector-b" marker-end="url(#arrow-b)" />
+              <circle id="handleA" class="vector-handle handle-a" r="9" tabindex="0" role="button" aria-label="貓的向量端點，可拖曳或用方向鍵移動" aria-description="座標 3.0, 2.0" />
+              <circle id="handleB" class="vector-handle handle-b" r="9" tabindex="0" role="button" aria-label="狗的向量端點，可拖曳或用方向鍵移動" aria-description="座標 2.0, 2.6" />
+              <text id="labelA" class="vector-label label-a"></text>
+              <text id="labelB" class="vector-label label-b"></text>
+              <text class="axis-label axis-x" x="570" y="218">方向 1</text>
+              <text class="axis-label axis-y" x="331" y="28">方向 2</text>
+              <text class="origin-label" x="328" y="229">0</text>
+            </svg>
+          </div>
+
+          <div class="legend" aria-live="polite">
+            <span class="legend-item"><i class="legend-dot dot-a"></i><span id="legendA">貓</span><span class="coordinates" id="coordsA"></span></span>
+            <span class="legend-item"><i class="legend-dot dot-b"></i><span id="legendB">狗</span><span class="coordinates" id="coordsB"></span></span>
+          </div>
+          <p class="plot-footnote">圖上的座標是教學用簡化示意，真實模型的向量有很多維。</p>
+        </section>
+
+        <aside class="readout" aria-label="即時觀察結果">
+          <div class="section-label"><span class="step-number">03</span> 看看結果</div>
+          <div class="metric-block">
+            <div class="metric-heading">方向相似度</div>
+            <div class="metric-value" id="similarityValue" aria-live="polite">0.97</div>
+            <div class="meter" aria-hidden="true"><span id="similarityMeter"></span></div>
+            <div class="meter-labels"><span>方向不同</span><span>方向接近</span></div>
+            <p class="similarity-range">範圍 −1 到 1；越接近 1，兩個向量的方向越相似。</p>
+            <details class="formula-details">
+              <summary>怎麼算？</summary>
+              <div class="formula-content">
+                <p>用 cosine similarity 比較方向。點積是對應座標相乘後相加；‖A‖ 代表 A 的長度。</p>
+                <div id="cosineFormula" class="cosine-formula" aria-label="cos theta 等於向量 A 與 B 的點積，除以兩向量長度的乘積">
+                  <span>cos θ =</span>
+                  <span class="formula-fraction"><span>A · B</span><span>‖A‖ × ‖B‖</span></span>
+                </div>
+                <ol class="formula-steps" id="formulaSteps">
+                  <li id="formulaDot">計算兩向量的點積</li>
+                  <li id="formulaLengths">計算兩向量的長度</li>
+                  <li id="formulaResult">點積除以兩向量長度的乘積</li>
+                </ol>
+                <p id="formulaEmpty" class="formula-empty" hidden>零向量沒有方向，因此無法計算方向相似度。</p>
+              </div>
+            </details>
+          </div>
+          <div class="angle-block">
+            <span class="angle-symbol" aria-hidden="true">∠</span>
+            <div><span class="angle-label">兩支箭頭的夾角</span><strong id="angleValue">14°</strong></div>
+          </div>
+          <div class="insight" aria-live="polite">
+            <span class="insight-mark" aria-hidden="true">↗</span>
+            <p id="insightText">方向很接近。模型通常會把出現在相似情境的詞，放得比較近。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="cluster-map" class="cluster-lesson" aria-labelledby="cluster-title">
+        <div class="cluster-heading">
+          <div>
+            <p class="lesson-overline"><span>接著看</span> 從兩個詞擴大到一群詞</p>
+            <h2 id="cluster-title">相似的詞，常會在地圖上聚在一起。</h2>
+          </div>
+          <p>切換類別或點一個詞，觀察它附近有哪些鄰居。詞的使用情境越相似，模型學出的表示往往也越接近。</p>
+        </div>
+        <div class="cluster-toolbar">
+          <div class="cluster-filters" role="group" aria-label="篩選語意群組">
+            <button type="button" class="cluster-filter is-active" data-category="all" aria-pressed="true">全部</button>
+            <button type="button" class="cluster-filter" data-category="animals" aria-pressed="false">動物</button>
+            <button type="button" class="cluster-filter" data-category="drinks" aria-pressed="false">飲品</button>
+            <button type="button" class="cluster-filter" data-category="transport" aria-pressed="false">交通工具</button>
+          </div>
+          <span class="map-key"><i class="key-dot key-animals"></i>動物 <i class="key-dot key-drinks"></i>飲品 <i class="key-dot key-transport"></i>交通工具</span>
+        </div>
+        <div class="cluster-map-layout">
+          <div class="cluster-map-wrap">
+            <svg id="semanticMap" class="semantic-map" viewBox="0 0 760 420" role="group" aria-labelledby="mapTitle mapDescription">
+              <title id="mapTitle">詞語語意群聚教學示意圖</title>
+              <desc id="mapDescription">動物、飲品和交通工具分成三群。點選詞語可查看附近的詞。</desc>
+              <g aria-hidden="true">
+                <ellipse class="cluster-cloud cloud-animals" cx="145" cy="135" rx="115" ry="94" />
+                <ellipse class="cluster-cloud cloud-drinks" cx="550" cy="138" rx="132" ry="96" />
+                <ellipse class="cluster-cloud cloud-transport" cx="365" cy="315" rx="150" ry="83" />
+                <text class="cluster-name name-animals" x="63" y="52">動物</text>
+                <text class="cluster-name name-drinks" x="624" y="52">飲品</text>
+                <text class="cluster-name name-transport" x="365" y="405" text-anchor="middle">交通工具</text>
+              </g>
+              <g id="neighborLinks" aria-hidden="true"></g>
+              <g id="semanticPoints"></g>
+            </svg>
+          </div>
+          <aside class="cluster-inspector" aria-live="polite">
+            <span class="inspector-label">地圖中的近鄰</span>
+            <h3 id="selectedWord">貓</h3>
+            <p id="neighborExplanation">在這張簡化地圖裡，貓附近有這些詞：</p>
+            <div id="neighborList" class="neighbor-list"></div>
+            <p class="inspector-note">這些位置是為了教學手工安排的示意，不是實際模型輸出的嵌入座標。</p>
+          </aside>
+        </div>
+        <p class="cluster-footnote">真實向量通常有很多維；這裡把它們投影到平面，方便觀察群聚。投影會簡化資訊，因此圖上的距離不等於完整語意。</p>
+      </section>
+
+      <section id="angle-lesson" class="lesson-section angle-lesson" aria-labelledby="angle-title">
+        <div class="lesson-heading">
+          <p class="lesson-overline"><span>04</span> 看箭頭之間的角度</p>
+          <h2 id="angle-title">比較方向時，先看夾角。</h2>
+          <p>兩支箭頭之間的角度越小，方向越接近。向量長短可能不同，但方向仍然可以相似。</p>
+        </div>
+        <div class="angle-examples" aria-label="不同夾角的方向比較">
+          <figure class="angle-example">
+            <svg viewBox="0 0 120 76" role="img" aria-label="兩個向量方向相反，夾角標記為 theta">
+              <circle cx="60" cy="40" r="3" class="angle-origin" />
+              <line x1="60" y1="40" x2="108" y2="40" class="angle-vector angle-vector-a" />
+              <line x1="60" y1="40" x2="12" y2="40" class="angle-vector angle-vector-b" />
+              <path d="M78 40 A18 18 0 0 0 42 40" class="theta-arc" />
+              <text x="57" y="17" class="theta-label">θ</text>
+            </svg>
+            <figcaption><strong>θ = 180°</strong><span>cos(180°) = −1</span></figcaption>
+          </figure>
+          <figure class="angle-example">
+            <svg viewBox="0 0 120 76" role="img" aria-label="兩個向量約呈直角，夾角標記為 theta">
+              <circle cx="20" cy="60" r="3" class="angle-origin" />
+              <line x1="20" y1="60" x2="99" y2="60" class="angle-vector angle-vector-a" />
+              <line x1="20" y1="60" x2="20" y2="10" class="angle-vector angle-vector-b" />
+              <path d="M38 60 A18 18 0 0 0 20 42" class="theta-arc" />
+              <text x="31" y="49" class="theta-label">θ</text>
+            </svg>
+            <figcaption><strong>θ = 90°</strong><span>cos(90°) = 0</span></figcaption>
+          </figure>
+          <figure class="angle-example">
+            <svg viewBox="0 0 120 76" role="img" aria-label="兩個向量夾角很小，夾角標記為 theta">
+              <circle cx="20" cy="60" r="3" class="angle-origin" />
+              <line x1="20" y1="60" x2="99" y2="45" class="angle-vector angle-vector-a" />
+              <line x1="20" y1="60" x2="91" y2="28" class="angle-vector angle-vector-b" />
+              <path d="M37.7 56.6 A18 18 0 0 0 36.4 52.6" class="theta-arc" />
+              <text x="43" y="43" class="theta-label">θ</text>
+            </svg>
+            <figcaption><strong>θ 接近 0°</strong><span>cos(θ) ≈ +1</span></figcaption>
+          </figure>
+        </div>
+        <div class="angle-similarity-scale" role="img" aria-label="餘弦相似度從負一到正一；夾角一百八十度時為負一，九十度時為零，零度時為正一">
+          <div class="scale-heading">
+            <strong>夾角與方向相似度</strong>
+            <span>角度越小，數值越接近 +1</span>
+          </div>
+          <div class="scale-values" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
+          <div class="scale-track" aria-hidden="true"><span class="scale-tick tick-left"></span><span class="scale-tick tick-middle"></span><span class="scale-tick tick-right"></span></div>
+          <div class="scale-captions">
+            <span><strong>180°</strong>方向相反</span>
+            <span><strong>90°</strong>互相垂直</span>
+            <span><strong>0°</strong>方向相同</span>
+          </div>
+        </div>
+        <p class="lesson-aside angle-aside">相似度數字是在比較方向的接近程度，不是「語意正確率」；真實語意還要看上下文和模型。</p>
+      </section>
+
+      <section id="semantic-lesson" class="semantic-lesson" aria-labelledby="semantic-title">
+        <div class="semantic-heading">
+          <p class="lesson-overline"><span>05</span> 從文字到向量</p>
+          <h2 id="semantic-title">模型怎麼學出語意位置？</h2>
+          <p>沒有人替每個詞手動填好座標。模型從大量文字的使用方式中，慢慢學到詞與詞的關係。</p>
+        </div>
+        <ol class="learning-flow">
+          <li>
+            <span class="flow-number">A</span>
+            <h3>讀進文字</h3>
+            <p>模型看見詞出現在什麼句子、和哪些詞一起出現。</p>
+          </li>
+          <li>
+            <span class="flow-number">B</span>
+            <h3>學習上下文</h3>
+            <p>透過預測文字等訓練任務，調整內部表示，讓有用的關係能被保留下來。</p>
+          </li>
+          <li>
+            <span class="flow-number">C</span>
+            <h3>形成表示</h3>
+            <p>這些關係藏在很多維度裡；圖上的平面只是方便我們觀察的簡化示意。</p>
+          </li>
+        </ol>
+        <div class="context-note">
+          <span class="context-label">同一個詞，語境不同</span>
+          <p>「蘋果很好吃」和「我買了蘋果手機」中的「蘋果」，意思不太一樣。在 LLM 裡，詞的表示會受到前後文影響，所以一個詞不一定永遠只有一個固定位置。</p>
+        </div>
+        <section class="context-comparison" aria-labelledby="context-comparison-title">
+          <div class="context-comparison-heading">
+            <div>
+              <span class="comparison-kicker">同一個詞，向量一樣嗎？</span>
+              <h3 id="context-comparison-title">靜態向量 vs. 語境向量</h3>
+            </div>
+            <span class="comparison-tag">概念示意</span>
+          </div>
+          <div class="comparison-panels">
+            <figure class="representation-panel static-panel">
+              <figcaption><strong>靜態詞向量</strong><span>固定一個位置</span></figcaption>
+              <svg viewBox="0 0 400 170" role="img" aria-label="兩個不同句子中的蘋果都連到同一個靜態向量位置">
+                <path class="representation-link" d="M143 55 C185 55 193 82 236 84 M143 125 C185 125 193 86 236 84" />
+                <circle class="static-vector-point" cx="236" cy="84" r="10" />
+                <text x="14" y="50" class="representation-sentence">蘋果很好吃</text>
+                <text x="14" y="120" class="representation-sentence">我買了蘋果手機</text>
+                <text x="254" y="89" class="representation-point-label">蘋果</text>
+                <text x="14" y="158" class="representation-caption">不論上下文，同一個詞都查到同一個向量</text>
+              </svg>
+            </figure>
+            <figure class="representation-panel contextual-panel">
+              <figcaption><strong>語境化表示</strong><span>位置會隨句子改變</span></figcaption>
+              <svg viewBox="0 0 400 170" role="img" aria-label="蘋果在水果語境和手機品牌語境中，分別靠近不同概念群">
+                <ellipse class="meaning-cloud fruit-cloud" cx="270" cy="49" rx="99" ry="34" />
+                <ellipse class="meaning-cloud brand-cloud" cx="270" cy="119" rx="99" ry="34" />
+                <path class="representation-link contextual-link" d="M143 55 C177 55 184 49 218 49 M143 125 C177 125 184 119 218 119" />
+                <circle class="meaning-point fruit-point" cx="232" cy="49" r="8" />
+                <circle class="meaning-point fruit-neighbor" cx="283" cy="42" r="5" />
+                <circle class="meaning-point fruit-neighbor" cx="309" cy="58" r="5" />
+                <circle class="meaning-point brand-point" cx="232" cy="119" r="8" />
+                <circle class="meaning-point brand-neighbor" cx="283" cy="111" r="5" />
+                <circle class="meaning-point brand-neighbor" cx="309" cy="128" r="5" />
+                <text x="14" y="50" class="representation-sentence">蘋果很好吃</text>
+                <text x="14" y="120" class="representation-sentence">我買了蘋果手機</text>
+                <text x="215" y="23" class="meaning-label">水果語境</text>
+                <text x="215" y="163" class="meaning-label">手機品牌語境</text>
+                <text x="14" y="158" class="representation-caption">相同詞形，依上下文形成不同表示</text>
+              </svg>
+            </figure>
+          </div>
+          <p class="comparison-note">概念上，靜態詞向量為詞典中的每個詞保存固定向量；許多現代 LLM 會在初始 token 向量上，透過後續網路層加入上下文資訊。圖中的位置只是示意，非實際模型測量結果。</p>
+        </section>
+      </section>
+
+      <section class="takeaway" aria-label="本頁重點">
+        <div class="takeaway-title"><span class="takeaway-line"></span><span>先記住這件事</span></div>
+        <p>模型從大量文字中學習詞語的使用情境。<strong>常出現在相似情境的詞，向量方向往往也比較接近。</strong></p>
+        <span class="takeaway-aside">這是模型學到的規律，不是永遠不變的字典答案。</span>
+      </section>
+      <footer class="page-footer"><span>語意實驗室</span><span>一個可以拖曳的向量入門</span></footer>
+    </main>
+  </body>
+</html>
